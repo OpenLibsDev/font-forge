@@ -1,0 +1,17 @@
+{
+ "textLabel": "टेक्स्ट",
+ "textPlaceholder": "अपना टेक्स्ट लिखें",
+ "fontLabel": "फ़ॉन्ट",
+ "uploadFont": "अपनी फ़ॉन्ट फ़ाइल अपलोड करें (TTF, OTF, WOFF)",
+ "uploadFontShort": "अपलोड",
+ "custom": "अपना",
+ "fontLoading": "फ़ॉन्ट लोड हो रहा है…",
+ "fontError": "फ़ॉन्ट “{name}” लोड नहीं हो सका।",
+ "sizeLabel": "फ़ॉन्ट आकार",
+ "styleLabel": "शैली",
+ "bold": "बोल्ड",
+ "italic": "इटैलिक",
+ "underline": "रेखांकित",
+ "letterLabel": "अक्षर अंतराल",
+ "lineLabel": "पंक्ति ऊँचाई"
+}

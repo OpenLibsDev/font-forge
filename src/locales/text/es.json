@@ -1,0 +1,17 @@
+{
+ "textLabel": "Texto",
+ "textPlaceholder": "Escribe tu texto",
+ "fontLabel": "Fuente",
+ "uploadFont": "Subir tu propio archivo de fuente (TTF, OTF, WOFF)",
+ "uploadFontShort": "Subir",
+ "custom": "propia",
+ "fontLoading": "Cargando fuente…",
+ "fontError": "No se pudo cargar la fuente «{name}».",
+ "sizeLabel": "Tamaño de fuente",
+ "styleLabel": "Estilo",
+ "bold": "Negrita",
+ "italic": "Cursiva",
+ "underline": "Subrayado",
+ "letterLabel": "Espaciado entre letras",
+ "lineLabel": "Altura de línea"
+}

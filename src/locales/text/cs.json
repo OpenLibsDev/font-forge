@@ -1,0 +1,17 @@
+{
+ "textLabel": "Text",
+ "textPlaceholder": "Napište text",
+ "fontLabel": "Písmo",
+ "uploadFont": "Nahrát vlastní soubor písma (TTF, OTF, WOFF)",
+ "uploadFontShort": "Nahrát",
+ "custom": "vlastní",
+ "fontLoading": "Načítání písma…",
+ "fontError": "Písmo „{name}“ se nepodařilo načíst.",
+ "sizeLabel": "Velikost písma",
+ "styleLabel": "Řez",
+ "bold": "Tučné",
+ "italic": "Kurzíva",
+ "underline": "Podtržené",
+ "letterLabel": "Mezery mezi písmeny",
+ "lineLabel": "Výška řádku"
+}

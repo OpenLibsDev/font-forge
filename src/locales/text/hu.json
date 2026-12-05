@@ -1,0 +1,17 @@
+{
+ "textLabel": "Szöveg",
+ "textPlaceholder": "Írja be a szöveget",
+ "fontLabel": "Betűtípus",
+ "uploadFont": "Saját betűtípusfájl feltöltése (TTF, OTF, WOFF)",
+ "uploadFontShort": "Feltöltés",
+ "custom": "saját",
+ "fontLoading": "Betűtípus betöltése…",
+ "fontError": "A(z) „{name}” betűtípus nem tölthető be.",
+ "sizeLabel": "Betűméret",
+ "styleLabel": "Stílus",
+ "bold": "Félkövér",
+ "italic": "Dőlt",
+ "underline": "Aláhúzott",
+ "letterLabel": "Betűköz",
+ "lineLabel": "Sormagasság"
+}

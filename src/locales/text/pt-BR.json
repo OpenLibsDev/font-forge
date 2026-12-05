@@ -1,0 +1,17 @@
+{
+ "textLabel": "Texto",
+ "textPlaceholder": "Digite seu texto",
+ "fontLabel": "Fonte",
+ "uploadFont": "Enviar seu próprio arquivo de fonte (TTF, OTF, WOFF)",
+ "uploadFontShort": "Enviar",
+ "custom": "própria",
+ "fontLoading": "Carregando fonte…",
+ "fontError": "Não foi possível carregar a fonte “{name}”.",
+ "sizeLabel": "Tamanho da fonte",
+ "styleLabel": "Estilo",
+ "bold": "Negrito",
+ "italic": "Itálico",
+ "underline": "Sublinhado",
+ "letterLabel": "Espaçamento entre letras",
+ "lineLabel": "Altura da linha"
+}

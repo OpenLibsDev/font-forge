@@ -1,0 +1,17 @@
+{
+ "textLabel": "טקסט",
+ "textPlaceholder": "הקלידו טקסט",
+ "fontLabel": "גופן",
+ "uploadFont": "העלאת קובץ גופן משלכם (TTF, OTF, WOFF)",
+ "uploadFontShort": "העלאה",
+ "custom": "מותאם",
+ "fontLoading": "טוען גופן…",
+ "fontError": "לא ניתן לטעון את הגופן „{name}”.",
+ "sizeLabel": "גודל גופן",
+ "styleLabel": "סגנון",
+ "bold": "מודגש",
+ "italic": "נטוי",
+ "underline": "קו תחתון",
+ "letterLabel": "ריווח אותיות",
+ "lineLabel": "גובה שורה"
+}

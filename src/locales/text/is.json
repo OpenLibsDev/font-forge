@@ -1,0 +1,17 @@
+{
+ "textLabel": "Texti",
+ "textPlaceholder": "Sláðu inn texta",
+ "fontLabel": "Letur",
+ "uploadFont": "Hlaða upp eigin leturskrá (TTF, OTF, WOFF)",
+ "uploadFontShort": "Hlaða upp",
+ "custom": "eigið",
+ "fontLoading": "Hleður letri…",
+ "fontError": "Ekki tókst að hlaða letrinu „{name}“.",
+ "sizeLabel": "Leturstærð",
+ "styleLabel": "Stíll",
+ "bold": "Feitletrað",
+ "italic": "Skáletrað",
+ "underline": "Undirstrikað",
+ "letterLabel": "Stafabil",
+ "lineLabel": "Línuhæð"
+}

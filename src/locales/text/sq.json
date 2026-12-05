@@ -1,0 +1,17 @@
+{
+ "textLabel": "Teksti",
+ "textPlaceholder": "Shkruani tekstin",
+ "fontLabel": "Shkronjat",
+ "uploadFont": "Ngarkoni skedarin tuaj të shkronjave (TTF, OTF, WOFF)",
+ "uploadFontShort": "Ngarko",
+ "custom": "i juaji",
+ "fontLoading": "Po ngarkohen shkronjat…",
+ "fontError": "Shkronjat “{name}” nuk u ngarkuan.",
+ "sizeLabel": "Madhësia e shkronjave",
+ "styleLabel": "Stili",
+ "bold": "Të trasha",
+ "italic": "Të pjerrëta",
+ "underline": "Të nënvizuara",
+ "letterLabel": "Hapësira mes shkronjave",
+ "lineLabel": "Lartësia e rreshtit"
+}

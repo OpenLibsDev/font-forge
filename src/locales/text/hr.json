@@ -1,0 +1,17 @@
+{
+ "textLabel": "Tekst",
+ "textPlaceholder": "Upišite tekst",
+ "fontLabel": "Font",
+ "uploadFont": "Učitaj vlastitu datoteku fonta (TTF, OTF, WOFF)",
+ "uploadFontShort": "Učitaj",
+ "custom": "vlastiti",
+ "fontLoading": "Učitavanje fonta…",
+ "fontError": "Font „{name}” nije moguće učitati.",
+ "sizeLabel": "Veličina fonta",
+ "styleLabel": "Stil",
+ "bold": "Podebljano",
+ "italic": "Kurziv",
+ "underline": "Podcrtano",
+ "letterLabel": "Razmak slova",
+ "lineLabel": "Visina retka"
+}

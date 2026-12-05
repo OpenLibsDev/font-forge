@@ -1,0 +1,17 @@
+{
+ "textLabel": "Testua",
+ "textPlaceholder": "Idatzi testua",
+ "fontLabel": "Letra-tipoa",
+ "uploadFont": "Igo zure letra-tipo fitxategia (TTF, OTF, WOFF)",
+ "uploadFontShort": "Igo",
+ "custom": "norberarena",
+ "fontLoading": "Letra-tipoa kargatzen…",
+ "fontError": "Ezin izan da “{name}” letra-tipoa kargatu.",
+ "sizeLabel": "Letra-tamaina",
+ "styleLabel": "Estiloa",
+ "bold": "Lodia",
+ "italic": "Etzana",
+ "underline": "Azpimarratua",
+ "letterLabel": "Letren arteko tartea",
+ "lineLabel": "Lerro-altuera"
+}

@@ -1,0 +1,17 @@
+{
+ "textLabel": "Metin",
+ "textPlaceholder": "Metninizi yazın",
+ "fontLabel": "Yazı tipi",
+ "uploadFont": "Kendi yazı tipi dosyanızı yükleyin (TTF, OTF, WOFF)",
+ "uploadFontShort": "Yükle",
+ "custom": "özel",
+ "fontLoading": "Yazı tipi yükleniyor…",
+ "fontError": "“{name}” yazı tipi yüklenemedi.",
+ "sizeLabel": "Yazı boyutu",
+ "styleLabel": "Stil",
+ "bold": "Kalın",
+ "italic": "İtalik",
+ "underline": "Altı çizili",
+ "letterLabel": "Harf aralığı",
+ "lineLabel": "Satır yüksekliği"
+}

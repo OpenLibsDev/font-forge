@@ -1,0 +1,17 @@
+{
+ "textLabel": "متن",
+ "textPlaceholder": "متن خود را بنویسید",
+ "fontLabel": "قلم",
+ "uploadFont": "بارگذاری فایل قلم خودتان (TTF، OTF، WOFF)",
+ "uploadFontShort": "بارگذاری",
+ "custom": "سفارشی",
+ "fontLoading": "در حال بارگذاری قلم…",
+ "fontError": "قلم «{name}» بارگذاری نشد.",
+ "sizeLabel": "اندازهٔ قلم",
+ "styleLabel": "سبک",
+ "bold": "پررنگ",
+ "italic": "کج",
+ "underline": "زیرخط‌دار",
+ "letterLabel": "فاصلهٔ حروف",
+ "lineLabel": "ارتفاع خط"
+}

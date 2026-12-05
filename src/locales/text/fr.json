@@ -1,0 +1,17 @@
+{
+ "textLabel": "Texte",
+ "textPlaceholder": "Saisissez votre texte",
+ "fontLabel": "Police",
+ "uploadFont": "Importer votre fichier de police (TTF, OTF, WOFF)",
+ "uploadFontShort": "Importer",
+ "custom": "perso",
+ "fontLoading": "Chargement de la police…",
+ "fontError": "Impossible de charger la police « {name} ».",
+ "sizeLabel": "Taille de police",
+ "styleLabel": "Style",
+ "bold": "Gras",
+ "italic": "Italique",
+ "underline": "Souligné",
+ "letterLabel": "Espacement des lettres",
+ "lineLabel": "Hauteur de ligne"
+}

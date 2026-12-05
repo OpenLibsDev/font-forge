@@ -1,0 +1,17 @@
+{
+ "textLabel": "Tekst",
+ "textPlaceholder": "Wpisz tekst",
+ "fontLabel": "Czcionka",
+ "uploadFont": "Wgraj własny plik czcionki (TTF, OTF, WOFF)",
+ "uploadFontShort": "Wgraj",
+ "custom": "własna",
+ "fontLoading": "Wczytywanie czcionki…",
+ "fontError": "Nie udało się wczytać czcionki „{name}”.",
+ "sizeLabel": "Rozmiar czcionki",
+ "styleLabel": "Styl",
+ "bold": "Pogrubienie",
+ "italic": "Kursywa",
+ "underline": "Podkreślenie",
+ "letterLabel": "Odstęp między literami",
+ "lineLabel": "Wysokość wiersza"
+}

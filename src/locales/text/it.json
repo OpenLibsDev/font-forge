@@ -1,0 +1,17 @@
+{
+ "textLabel": "Testo",
+ "textPlaceholder": "Scrivi il tuo testo",
+ "fontLabel": "Carattere",
+ "uploadFont": "Carica un tuo file di carattere (TTF, OTF, WOFF)",
+ "uploadFontShort": "Carica",
+ "custom": "tuo",
+ "fontLoading": "Caricamento del carattere…",
+ "fontError": "Impossibile caricare il carattere «{name}».",
+ "sizeLabel": "Dimensione",
+ "styleLabel": "Stile",
+ "bold": "Grassetto",
+ "italic": "Corsivo",
+ "underline": "Sottolineato",
+ "letterLabel": "Spaziatura lettere",
+ "lineLabel": "Interlinea"
+}

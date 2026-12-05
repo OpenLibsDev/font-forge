@@ -1,0 +1,42 @@
+{
+  "name": "@openlibsdev/font-forge",
+  "version": "1.0.0",
+  "description": "Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes.",
+  "type": "module",
+  "main": "./src/font-forge.js",
+  "module": "./src/font-forge.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/font-forge.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "esm",
+    "browser",
+    "font",
+    "forge"
+  ],
+  "license": "MIT",
+  "author": "OpenLibsDev",
+  "homepage": "https://openlibs.dev/en/app/font-forge/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/font-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/font-forge/issues"
+  }
+}

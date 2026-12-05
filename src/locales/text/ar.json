@@ -1,0 +1,17 @@
+{
+ "textLabel": "النص",
+ "textPlaceholder": "اكتب النص هنا",
+ "fontLabel": "الخط",
+ "uploadFont": "ارفع ملف خط خاص بك (TTF، OTF، WOFF)",
+ "uploadFontShort": "رفع",
+ "custom": "مخصص",
+ "fontLoading": "جارٍ تحميل الخط…",
+ "fontError": "تعذّر تحميل الخط «{name}».",
+ "sizeLabel": "حجم الخط",
+ "styleLabel": "النمط",
+ "bold": "عريض",
+ "italic": "مائل",
+ "underline": "مسطّر",
+ "letterLabel": "تباعد الأحرف",
+ "lineLabel": "ارتفاع السطر"
+}

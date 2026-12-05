@@ -1,0 +1,17 @@
+{
+ "textLabel": "Teks",
+ "textPlaceholder": "Ketik teks Anda",
+ "fontLabel": "Fon",
+ "uploadFont": "Unggah berkas fon Anda sendiri (TTF, OTF, WOFF)",
+ "uploadFontShort": "Unggah",
+ "custom": "kustom",
+ "fontLoading": "Memuat fon…",
+ "fontError": "Fon “{name}” tidak dapat dimuat.",
+ "sizeLabel": "Ukuran fon",
+ "styleLabel": "Gaya",
+ "bold": "Tebal",
+ "italic": "Miring",
+ "underline": "Garis bawah",
+ "letterLabel": "Jarak huruf",
+ "lineLabel": "Tinggi baris"
+}

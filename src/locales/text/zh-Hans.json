@@ -1,0 +1,17 @@
+{
+ "textLabel": "文本",
+ "textPlaceholder": "在此输入文本",
+ "fontLabel": "字体",
+ "uploadFont": "上传自己的字体文件 (TTF, OTF, WOFF)",
+ "uploadFontShort": "上传",
+ "custom": "自定义",
+ "fontLoading": "正在加载字体…",
+ "fontError": "无法加载字体“{name}”。",
+ "sizeLabel": "字号",
+ "styleLabel": "样式",
+ "bold": "粗体",
+ "italic": "斜体",
+ "underline": "下划线",
+ "letterLabel": "字间距",
+ "lineLabel": "行高"
+}

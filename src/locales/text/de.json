@@ -1,0 +1,17 @@
+{
+ "textLabel": "Text",
+ "textPlaceholder": "Text hier eingeben",
+ "fontLabel": "Schrift",
+ "uploadFont": "Eigene Schriftdatei hochladen (TTF, OTF, WOFF)",
+ "uploadFontShort": "Hochladen",
+ "custom": "eigene",
+ "fontLoading": "Schrift wird geladen…",
+ "fontError": "Die Schrift „{name}“ konnte nicht geladen werden.",
+ "sizeLabel": "Schriftgröße",
+ "styleLabel": "Stil",
+ "bold": "Fett",
+ "italic": "Kursiv",
+ "underline": "Unterstrichen",
+ "letterLabel": "Zeichenabstand",
+ "lineLabel": "Zeilenhöhe"
+}

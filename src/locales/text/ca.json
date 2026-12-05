@@ -1,0 +1,17 @@
+{
+ "textLabel": "Text",
+ "textPlaceholder": "Escriviu el text",
+ "fontLabel": "Tipus de lletra",
+ "uploadFont": "Pugeu el vostre fitxer de tipus de lletra (TTF, OTF, WOFF)",
+ "uploadFontShort": "Puja",
+ "custom": "propi",
+ "fontLoading": "S’està carregant el tipus de lletra…",
+ "fontError": "No s’ha pogut carregar el tipus de lletra «{name}».",
+ "sizeLabel": "Mida de la lletra",
+ "styleLabel": "Estil",
+ "bold": "Negreta",
+ "italic": "Cursiva",
+ "underline": "Subratllat",
+ "letterLabel": "Espaiat entre lletres",
+ "lineLabel": "Alçada de línia"
+}

@@ -1,0 +1,17 @@
+{
+ "textLabel": "Text",
+ "textPlaceholder": "Scrieți textul",
+ "fontLabel": "Font",
+ "uploadFont": "Încărcați propriul fișier de font (TTF, OTF, WOFF)",
+ "uploadFontShort": "Încărcare",
+ "custom": "propriu",
+ "fontLoading": "Se încarcă fontul…",
+ "fontError": "Fontul „{name}” nu a putut fi încărcat.",
+ "sizeLabel": "Dimensiunea fontului",
+ "styleLabel": "Stil",
+ "bold": "Aldin",
+ "italic": "Cursiv",
+ "underline": "Subliniat",
+ "letterLabel": "Spațiere între litere",
+ "lineLabel": "Înălțimea rândului"
+}

@@ -1,0 +1,17 @@
+{
+ "textLabel": "Text",
+ "textPlaceholder": "Type your text here",
+ "fontLabel": "Font",
+ "uploadFont": "Upload your own font file (TTF, OTF, WOFF)",
+ "uploadFontShort": "Upload",
+ "custom": "custom",
+ "fontLoading": "Loading font…",
+ "fontError": "Could not load the font “{name}”.",
+ "sizeLabel": "Font size",
+ "styleLabel": "Style",
+ "bold": "Bold",
+ "italic": "Italic",
+ "underline": "Underline",
+ "letterLabel": "Letter spacing",
+ "lineLabel": "Line height"
+}

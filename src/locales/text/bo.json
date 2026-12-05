@@ -1,0 +1,17 @@
+{
+ "textLabel": "ཡི་གེ",
+ "textPlaceholder": "ཡི་གེ་འདིར་འབྲི།",
+ "fontLabel": "ཡིག་གཟུགས",
+ "uploadFont": "རང་གི་ཡིག་གཟུགས་ཡིག་ཆ་སྐྱེལ། (TTF, OTF, WOFF)",
+ "uploadFontShort": "སྐྱེལ།",
+ "custom": "རང་བཟོ",
+ "fontLoading": "ཡིག་གཟུགས་འཇུག་བཞིན་པ…",
+ "fontError": "ཡིག་གཟུགས་“{name}”འཇུག་མ་ཐུབ།",
+ "sizeLabel": "ཡིག་གཟུགས་ཆེ་ཆུང་",
+ "styleLabel": "བཟོ་ལྟ",
+ "bold": "སྦོམ་པོ",
+ "italic": "གསེག་མ",
+ "underline": "འོག་ཐིག",
+ "letterLabel": "ཡི་གེའི་བར་ཐག",
+ "lineLabel": "ཐིག་ཕྲེང་གི་མཐོ་ཚད"
+}

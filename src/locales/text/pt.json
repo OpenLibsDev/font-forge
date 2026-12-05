@@ -1,0 +1,17 @@
+{
+ "textLabel": "Texto",
+ "textPlaceholder": "Escreva o seu texto",
+ "fontLabel": "Tipo de letra",
+ "uploadFont": "Carregar o seu ficheiro de tipo de letra (TTF, OTF, WOFF)",
+ "uploadFontShort": "Carregar",
+ "custom": "próprio",
+ "fontLoading": "A carregar o tipo de letra…",
+ "fontError": "Não foi possível carregar o tipo de letra «{name}».",
+ "sizeLabel": "Tamanho da letra",
+ "styleLabel": "Estilo",
+ "bold": "Negrito",
+ "italic": "Itálico",
+ "underline": "Sublinhado",
+ "letterLabel": "Espaçamento entre letras",
+ "lineLabel": "Altura da linha"
+}

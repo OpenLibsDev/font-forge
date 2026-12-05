@@ -1,0 +1,17 @@
+{
+ "textLabel": "Текст",
+ "textPlaceholder": "Введіть текст",
+ "fontLabel": "Шрифт",
+ "uploadFont": "Завантажити власний файл шрифту (TTF, OTF, WOFF)",
+ "uploadFontShort": "Завантажити",
+ "custom": "власний",
+ "fontLoading": "Завантаження шрифту…",
+ "fontError": "Не вдалося завантажити шрифт «{name}».",
+ "sizeLabel": "Розмір шрифту",
+ "styleLabel": "Накреслення",
+ "bold": "Жирний",
+ "italic": "Курсив",
+ "underline": "Підкреслений",
+ "letterLabel": "Міжлітерний інтервал",
+ "lineLabel": "Висота рядка"
+}

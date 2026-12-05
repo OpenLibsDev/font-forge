@@ -1,0 +1,17 @@
+{
+ "textLabel": "Текст",
+ "textPlaceholder": "Введите текст",
+ "fontLabel": "Шрифт",
+ "uploadFont": "Загрузить свой файл шрифта (TTF, OTF, WOFF)",
+ "uploadFontShort": "Загрузить",
+ "custom": "свой",
+ "fontLoading": "Загрузка шрифта…",
+ "fontError": "Не удалось загрузить шрифт «{name}».",
+ "sizeLabel": "Размер шрифта",
+ "styleLabel": "Начертание",
+ "bold": "Жирный",
+ "italic": "Курсив",
+ "underline": "Подчёркнутый",
+ "letterLabel": "Межбуквенное расстояние",
+ "lineLabel": "Высота строки"
+}
