@@ -2,7 +2,7 @@
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/font-forge/
 /** Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes. */
 declare const FontForge: {
-  /** Family used when none is given. */
+  /** Family used when none is given: Zakon Text on Ukrainian, English, Polish and Indonesian pages, DejaVu Sans on all others. */
   readonly DEFAULT_FAMILY: string;
   /** Default values of a text block: text, family, bold, italic, underline, size, letter spacing, line height. */
   readonly TEXT_DEFAULTS: Record<string, any>;
@@ -12,6 +12,8 @@ declare const FontForge: {
   readonly addFont: (name?: any, bytes?: any) => Promise<any>;
   /** Registers a font from a file chosen by the user. */
   readonly addFontFile: (file?: any) => Promise<any>;
+  /** The default family for a language ("uk", "de"…; without one, the page's language): Zakon Text where it has every letter (Ukrainian, English, Polish, Indonesian), otherwise DejaVu Sans. */
+  readonly defaultFamily: (lang?: string) => string;
   /** Defines a family from your own files. */
   readonly defineFamily: (name?: any, variants?: any, opts?: any) => any;
   /** Defines a family from Google Fonts with the given weights. */
@@ -49,6 +51,7 @@ export declare const TEXT_DEFAULTS: typeof FontForge["TEXT_DEFAULTS"];
 export declare const addBackend: typeof FontForge["addBackend"];
 export declare const addFont: typeof FontForge["addFont"];
 export declare const addFontFile: typeof FontForge["addFontFile"];
+export declare const defaultFamily: typeof FontForge["defaultFamily"];
 export declare const defineFamily: typeof FontForge["defineFamily"];
 export declare const defineGoogleFamily: typeof FontForge["defineGoogleFamily"];
 export declare const defineSystemFamily: typeof FontForge["defineSystemFamily"];

@@ -127,8 +127,23 @@ function isRegistered(name) { return !!registered[name]; }
    (caption:/label:/text:) needs SOME font, and leaving that to
    silently fail with UnableToReadFont (or, worse, hang) is worse than a
    sensible, always-available default. Zakon Text is embedded as base64
-   below, so it's available with no network fetch and no upload. */
-const DEFAULT_FAMILY = "Zakon Text";
+   below, so it's available with no network fetch and no upload; but it has
+   only Ukrainian Cyrillic and Latin with Polish letters, so it is the default
+   only for the languages it writes in full. Everywhere else the default is
+   DejaVu Sans (all European Latin, Cyrillic and Greek letters): in a canvas,
+   an image or a PDF a missing letter is not replaced by the browser, it is lost.
+   The language is the one given, else the page's <html lang>, else the
+   browser's; with none of them (no document: a worker, a server) Zakon Text. */
+const ZAKON_TEXT_LANGS = ["uk", "en", "pl", "id"];
+function defaultFamily(lang) {
+    if (lang == null || lang === "") {
+        try { lang = (typeof document !== "undefined" && document.documentElement && document.documentElement.getAttribute("lang")) || (typeof navigator !== "undefined" && navigator.language) || ""; }
+        catch (e) { lang = ""; }
+    }
+    const base = String(lang).toLowerCase().split(/[-_]/)[0];
+    return !base || ZAKON_TEXT_LANGS.indexOf(base) >= 0 ? "Zakon Text" : "DejaVu Sans";
+}
+const DEFAULT_FAMILY = defaultFamily();
 
 /* Name, version and creation date shown by the font-forge page (footer, journal). */
 const APP = { name: "Font-Forge", version: "1.0.1", created: "2026-11-13" };
@@ -348,7 +363,7 @@ function useGoogleFamily(family, f, bold, italic) {
    you want, get back the real registered font name to pass as opts.font.
    Falls back honestly (bold→regular, italic→upright, boldItalic→bold or
    italic or regular) when the family has no real file for what was asked.
-   No family given (null/undefined/"") → DEFAULT_FAMILY (Zakon Text), so a
+   No family given (null/undefined/"") → DEFAULT_FAMILY (see defaultFamily), so a
    consumer never has to special-case "nothing picked yet" itself. */
 function useFamily(family, opts) {
     opts = opts || {};
@@ -437,6 +452,7 @@ const FontForge = {
     listCatalogFonts: listCatalogFonts,
     useCatalogFont: useCatalogFont,
     DEFAULT_FAMILY: DEFAULT_FAMILY,
+    defaultFamily: defaultFamily,
     TEXT_DEFAULTS: TEXT_DEFAULTS,
     textFontTexts: textFontTexts,
     textFontData: textFontData
@@ -507,5 +523,5 @@ export {
     addBackend, removeBackend,
     defineFamily, defineGoogleFamily, defineSystemFamily, listFamilies, useFamily, setUrls,
     registerCatalogFont, listCatalogFonts, useCatalogFont,
-    DEFAULT_FAMILY, APP, TEXT_DEFAULTS, textFontTexts, textFontData
+    DEFAULT_FAMILY, defaultFamily, APP, TEXT_DEFAULTS, textFontTexts, textFontData
 };

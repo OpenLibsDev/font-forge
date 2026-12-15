@@ -63,7 +63,8 @@ ctx.font = `32px "${name}"`;
 - `FontForge.addBackend(key, fn)` — Adds an engine that receives every registered font (as image-forge does for ImageMagick).
 - `FontForge.removeBackend(key)` — Removes an engine.
 - `FontForge.setUrls(o)` — Sets the addresses of font files.
-- `FontForge.DEFAULT_FAMILY` — Family used when none is given.
+- `FontForge.DEFAULT_FAMILY` — Family used when none is given: Zakon Text on Ukrainian, English, Polish and Indonesian pages, DejaVu Sans on all others.
+- `FontForge.defaultFamily(lang)` — The default family for a language ("uk", "de"…; without one, the page's language): Zakon Text where it has every letter (Ukrainian, English, Polish, Indonesian), otherwise DejaVu Sans.
 - `FontForge.TEXT_DEFAULTS` — Default values of a text block: text, family, bold, italic, underline, size, letter spacing, line height.
 - `FontForge.listCatalogFonts()` — Names of the fonts added to the catalog with registerCatalogFont (loaded only when used).
 - `FontForge.listRegisteredFonts()` — Names of the fonts already registered in the browser.
