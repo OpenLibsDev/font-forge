@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/font-forge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes.",
   "type": "module",
   "main": "./src/font-forge.js",

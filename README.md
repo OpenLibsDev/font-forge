@@ -20,7 +20,7 @@ Or straight in a page, without a build step (jsDelivr resolves the dependencies)
 
 ```html
 <script type="module">
-  import FontForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.0.0/+esm";
+  import FontForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.0.1/+esm";
 </script>
 ```
 

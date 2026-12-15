@@ -131,7 +131,7 @@ function isRegistered(name) { return !!registered[name]; }
 const DEFAULT_FAMILY = "Zakon Text";
 
 /* Name, version and creation date shown by the font-forge page (footer, journal). */
-const APP = { name: "Font-Forge", version: "1.0.0", created: "2026-11-13" };
+const APP = { name: "Font-Forge", version: "1.0.1", created: "2026-11-13" };
 
 const families = {};
 

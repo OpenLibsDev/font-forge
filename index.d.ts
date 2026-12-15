@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/font-forge 1.0.0
+// Type definitions for @openlibsdev/font-forge 1.0.1
 // Generated from the library's own exports by tools/build_repos.py. Documentation: https://openlibs.dev/en/lib/font-forge/
 /** Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes. */
 declare const FontForge: {
