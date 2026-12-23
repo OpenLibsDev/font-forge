@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Tekst i font",
+   "Upišite tekst u kartici „Tekst i font” lijevo (na mobitelu dolje); pregled desno (na mobitelu gore) odmah ga prikazuje. Odaberite jedan od ugrađenih fontova ili učitajte vlastitu datoteku fonta (TTF, OTF, WOFF)."
+  ],
+  [
+   "Veličina i stil",
+   "Postavite veličinu u pikselima, podebljano, kurziv i podcrtano. Podebljano i kurziv koriste prave podebljane i kurzivne datoteke fonta; ako ih font nema, gumb je isključen."
+  ],
+  [
+   "Razmaci",
+   "Razmak slova mijenja udaljenost između slova, a visina retka udaljenost između redaka."
+  ],
+  [
+   "Podijeli tekst",
+   "Gumb „Podijeli tekst” pokraj teksta šalje ga drugim aplikacijama kao tekstnu datoteku: u QR kod, kao natpis na videu, u napomene računa i drugdje. Aplikaciju i mjesto odaberite u „Kamo umetnuti”. Na isti način ovdje se može otvoriti tekstna datoteka ili tekst iz međuspremnika."
+  ],
+  [
+   "Poništavanje, dnevnik i projekti",
+   "Poništi i Ponovi vraćaju promjene; Dnevnik prikazuje radnje. Izvoz sprema tekst i postavke kao projekt, a Uvoz ga učitava; nespremljeni rad, uključujući učitani font, može se vratiti u prozoru Uvoza."
+  ]
+ ]
+}

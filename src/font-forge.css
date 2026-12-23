@@ -1,0 +1,17 @@
+/*!
+ * font-forge.css — styles of the font-forge page (font-forge.html). The
+ * values come from CSS custom properties that font-forge_ui.js sets on
+ * #ffPreview; everything else on the page is plain Bootstrap.
+ *
+ * License: MIT.
+ */
+.ff-preview{
+  font-family:var(--ff-family,inherit),system-ui,sans-serif;
+  font-size:var(--ff-size,48px);
+  letter-spacing:var(--ff-ls,0);
+  line-height:var(--ff-lh,1.2);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  min-height:6rem;
+}
+.ff-preview.ff-underline{text-decoration:underline}

@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Texto e tipo de letra",
+   "Escreva o texto no cartão «Texto e tipo de letra» à esquerda (em baixo num telemóvel); a pré-visualização à direita (em cima num telemóvel) mostra-o de imediato. Escolha um dos tipos de letra incluídos ou carregue o seu próprio ficheiro (TTF, OTF, WOFF)."
+  ],
+  [
+   "Tamanho e estilo",
+   "Defina o tamanho em píxeis, negrito, itálico e sublinhado. Negrito e itálico usam os verdadeiros ficheiros em negrito e itálico do tipo de letra; se não existirem, o botão fica desativado."
+  ],
+  [
+   "Espaçamento",
+   "O espaçamento entre letras muda a distância entre as letras e a altura da linha a distância entre as linhas."
+  ],
+  [
+   "Partilhar texto",
+   "O botão «Partilhar o texto» ao lado do texto envia-o para outras aplicações como ficheiro de texto: para um código QR, como legenda de um vídeo, para as notas de uma fatura e mais. Escolha a aplicação e o sítio em «Onde colocar». Da mesma forma pode abrir aqui um ficheiro de texto ou o texto da área de transferência."
+  ],
+  [
+   "Anular, diário e projetos",
+   "Anular e Refazer revertem alterações; o Diário lista as ações. Exportar guarda o texto e as definições num projeto e Importar carrega-o; o trabalho não guardado, incluindo um tipo de letra carregado, pode ser restaurado na janela Importar."
+  ]
+ ]
+}

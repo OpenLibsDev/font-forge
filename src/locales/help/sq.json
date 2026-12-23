@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Teksti dhe shkronjat",
+   "Shkruani tekstin në kartën «Teksti dhe shkronjat» majtas (poshtë në telefon); parapamja djathtas (lart në telefon) e shfaq menjëherë. Zgjidhni një nga shkronjat e përfshira ose ngarkoni skedarin tuaj të shkronjave (TTF, OTF, WOFF)."
+  ],
+  [
+   "Madhësia dhe stili",
+   "Caktoni madhësinë në piksele, të trasha, të pjerrëta dhe të nënvizuara. Të trashat dhe të pjerrëtat përdorin skedarët e vërtetë të trashë dhe të pjerrët të shkronjave; kur shkronjat nuk i kanë, butoni është i çaktivizuar."
+  ],
+  [
+   "Hapësirat",
+   "Hapësira mes shkronjave ndryshon largësinë mes shkronjave, lartësia e rreshtit largësinë mes rreshtave."
+  ],
+  [
+   "Ndaj tekstin",
+   "Butoni «Ndaj tekstin» pranë tekstit e dërgon te aplikacione të tjera si skedar teksti: në një kod QR, si mbishkrim në video, te shënimet e një fature e më shumë. Zgjidhni aplikacionin dhe vendin te «Ku të vendoset». Po kështu këtu mund të hapet një skedar teksti ose teksti nga kujtesa e fragmenteve."
+  ],
+  [
+   "Zhbërja, ditari dhe projektet",
+   "Zhbëj dhe Ribëj kthejnë ndryshimet; Ditari tregon veprimet. Eksporti ruan tekstin dhe cilësimet si projekt dhe Importi e ngarkon; puna e paruajtur, bashkë me shkronjat e ngarkuara, mund të rikthehet në dritaren Import."
+  ]
+ ]
+}

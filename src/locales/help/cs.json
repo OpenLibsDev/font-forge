@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Text a písmo",
+   "Napište text v kartě „Text a písmo“ vlevo (na telefonu dole); náhled vpravo (na telefonu nahoře) ho hned ukáže. Zvolte jedno z vestavěných písem nebo nahrajte vlastní soubor písma (TTF, OTF, WOFF)."
+  ],
+  [
+   "Velikost a řez",
+   "Nastavte velikost v pixelech, tučné, kurzívu a podtržení. Tučné a kurzíva používají skutečné tučné a kurzivní soubory písma; když je písmo nemá, tlačítko je vypnuté."
+  ],
+  [
+   "Mezery",
+   "Mezery mezi písmeny mění vzdálenost mezi písmeny, výška řádku vzdálenost mezi řádky."
+  ],
+  [
+   "Sdílet text",
+   "Tlačítko „Sdílet text“ vedle textu ho pošle do jiných aplikací jako textový soubor: do QR kódu, jako titulek na video, do poznámek faktury a jinam. Aplikaci a místo zvolte v „Kam vložit“. Stejně tak sem lze otevřít textový soubor nebo text ze schránky."
+  ],
+  [
+   "Zpět, deník a projekty",
+   "Zpět a Znovu vracejí změny; Deník ukazuje akce. Export uloží text a nastavení jako projekt a Import ho načte; neuloženou práci včetně nahraného písma lze obnovit v okně Importu."
+  ]
+ ]
+}

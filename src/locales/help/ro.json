@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Text și font",
+   "Scrieți textul în cardul „Text și font” din stânga (jos pe telefon); previzualizarea din dreapta (sus pe telefon) îl arată imediat. Alegeți unul dintre fonturile incluse sau încărcați propriul fișier de font (TTF, OTF, WOFF)."
+  ],
+  [
+   "Dimensiune și stil",
+   "Setați dimensiunea în pixeli, aldin, cursiv și subliniat. Aldinul și cursivul folosesc fișierele aldine și cursive reale ale fontului; dacă fontul nu le are, butonul este dezactivat."
+  ],
+  [
+   "Spațiere",
+   "Spațierea între litere schimbă distanța dintre litere, înălțimea rândului distanța dintre rânduri."
+  ],
+  [
+   "Partajează textul",
+   "Butonul „Partajează textul” de lângă text îl trimite altor aplicații ca fișier text: într-un cod QR, ca inscripție pe un video, în notele unei facturi și altele. Alegeți aplicația și locul în „Unde se pune”. La fel se poate deschide aici un fișier text sau textul din clipboard."
+  ],
+  [
+   "Anulare, jurnal și proiecte",
+   "Anulare și Refacere revin asupra modificărilor; Jurnalul arată acțiunile. Exportul salvează textul și setările ca proiect, iar Importul îl încarcă; munca nesalvată, inclusiv un font încărcat, poate fi restaurată în fereastra Import."
+  ]
+ ]
+}

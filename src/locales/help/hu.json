@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Szöveg és betűtípus",
+   "Írja be a szöveget a bal oldali „Szöveg és betűtípus” kártyán (telefonon alul); a jobb oldali előnézet (telefonon felül) azonnal mutatja. Válasszon egy beépített betűtípust, vagy töltsön fel saját betűtípusfájlt (TTF, OTF, WOFF)."
+  ],
+  [
+   "Méret és stílus",
+   "Állítsa be a méretet pixelben, a félkövért, a dőltet és az aláhúzást. A félkövér és a dőlt a betűtípus valódi félkövér és dőlt fájljait használja; ha nincsenek, a gomb ki van kapcsolva."
+  ],
+  [
+   "Térközök",
+   "A betűköz a betűk, a sormagasság a sorok közti távolságot változtatja."
+  ],
+  [
+   "Szöveg megosztása",
+   "A szöveg melletti „Szöveg megosztása” gomb szövegfájlként küldi el más alkalmazásoknak: QR-kódba, videóra feliratként, számla megjegyzéseibe és máshová. Az alkalmazást és a helyet a „Hová kerüljön” résznél válassza. Ugyanígy itt is megnyitható egy szövegfájl vagy a vágólap szövege."
+  ],
+  [
+   "Visszavonás, napló és projektek",
+   "A Visszavonás és az Újra visszaállítja a változásokat; a Napló a műveleteket mutatja. Az Exportálás projektként menti a szöveget és a beállításokat, az Importálás betölti; a nem mentett munka, a feltöltött betűtípussal együtt, az Importálás ablakban visszaállítható."
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Text i tipus de lletra",
+   "Escriviu el text a la targeta «Text i tipus de lletra» a l’esquerra (a baix en un telèfon); la previsualització de la dreta (a dalt en un telèfon) el mostra de seguida. Trieu un dels tipus de lletra inclosos o pugeu el vostre fitxer de tipus de lletra (TTF, OTF, WOFF)."
+  ],
+  [
+   "Mida i estil",
+   "Fixeu la mida en píxels, negreta, cursiva i subratllat. Negreta i cursiva fan servir els fitxers reals en negreta i cursiva del tipus de lletra; si no en té, el botó queda desactivat."
+  ],
+  [
+   "Espaiat",
+   "L’espaiat entre lletres canvia la distància entre les lletres i l’alçada de línia la distància entre les línies."
+  ],
+  [
+   "Compartir text",
+   "El botó «Comparteix el text» al costat del text l’envia a altres aplicacions com a fitxer de text: a un codi QR, com a rètol d’un vídeo, a les notes d’una factura i més. Trieu l’aplicació i el lloc a «On posar-ho». De la mateixa manera podeu obrir aquí un fitxer de text o el text del porta-retalls."
+  ],
+  [
+   "Desfer, diari i projectes",
+   "Desfés i Refés reverteixen els canvis; el Diari mostra les accions. Exporta desa el text i els paràmetres en un projecte i Importa el carrega; la feina no desada, inclòs un tipus de lletra pujat, es pot restaurar des de la finestra Importa."
+  ]
+ ]
+}

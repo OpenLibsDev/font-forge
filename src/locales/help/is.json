@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Texti og letur",
+   "Sláðu textann inn á spjaldinu „Texti og letur“ vinstra megin (neðst í síma); forskoðunin hægra megin (efst í síma) sýnir hann strax. Veldu eitt af innbyggðu letrunum eða hlaðið upp eigin leturskrá (TTF, OTF, WOFF)."
+  ],
+  [
+   "Stærð og stíll",
+   "Stilltu stærðina í dílum, feitletrað, skáletrað og undirstrikað. Feitletrað og skáletrað nota raunverulegar feit- og skáletursskrár letursins; ef letrið hefur þær ekki er hnappurinn óvirkur."
+  ],
+  [
+   "Bil",
+   "Stafabil breytir fjarlægðinni milli stafa, línuhæð fjarlægðinni milli lína."
+  ],
+  [
+   "Deila texta",
+   "Hnappurinn „Deila textanum“ við textann sendir hann í önnur forrit sem textaskrá: í QR-kóða, sem texta á myndskeið, í athugasemdir reiknings og víðar. Veljið forrit og stað í „Hvert á það að fara“. Á sama hátt má opna hér textaskrá eða texta af klippiborðinu."
+  ],
+  [
+   "Afturkalla, dagbók og verkefni",
+   "Afturkalla og Endurgera taka breytingar til baka; Dagbókin sýnir aðgerðir. Flytja út vistar textann og stillingarnar sem verkefni og Flytja inn hleður því; óvistaða vinnu, ásamt upphlöðnu letri, má endurheimta í glugganum Flytja inn."
+  ]
+ ]
+}

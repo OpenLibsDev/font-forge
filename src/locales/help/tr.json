@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Metin ve yazı tipi",
+   "Metninizi soldaki «Metin ve yazı tipi» kartına yazın (telefonda altta); sağdaki önizleme (telefonda üstte) onu hemen gösterir. Yerleşik yazı tiplerinden birini seçin veya kendi yazı tipi dosyanızı yükleyin (TTF, OTF, WOFF)."
+  ],
+  [
+   "Boyut ve stil",
+   "Boyutu piksel olarak, kalın, italik ve altı çiziliyi ayarlayın. Kalın ve italik, yazı tipinin gerçek kalın ve italik dosyalarını kullanır; yazı tipinde bunlar yoksa düğme kapalıdır."
+  ],
+  [
+   "Aralıklar",
+   "Harf aralığı harfler arasındaki mesafeyi, satır yüksekliği satırlar arasındaki mesafeyi değiştirir."
+  ],
+  [
+   "Metni paylaş",
+   "Metnin yanındaki “Metni paylaş” düğmesi onu metin dosyası olarak başka uygulamalara gönderir: QR koda, video üstüne yazı olarak, fatura notlarına ve daha fazlasına. Uygulamayı ve yeri “Nereye konsun” bölümünde seçin. Aynı şekilde burada bir metin dosyası veya panodaki metin açılabilir."
+  ],
+  [
+   "Geri alma, günlük ve projeler",
+   "Geri al ve Yinele değişiklikleri geri alır; Günlük işlemleri gösterir. Dışa aktar metni ve ayarları proje olarak kaydeder, İçe aktar onu yükler; yüklenen yazı tipi dahil kaydedilmemiş iş İçe aktar penceresinden geri yüklenebilir."
+  ]
+ ]
+}

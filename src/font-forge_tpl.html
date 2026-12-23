@@ -1,0 +1,29 @@
+<!--
+  font-forge_tpl.html — the template of the text and font tool: its blocks in App-Kit's frame
+  (app-kit/app-kit_tpl.html: the title bar, toolbar, heading, the "Settings" and "Result" cards, the windows).
+  font-forge_ui.js puts it into the page; on the site the server renders the same markup (_inc/tpl.php).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page (font-forge.html) replaces the block here.
+-->
+
+<template data-block="result">
+  <div class="overflow-auto">
+    <div id="ffPreview" class="ff-preview"></div>
+
+  </div>
+</template>
+
+<template data-block="settings">
+  <div class="ol-pad">
+
+    <div id="ffTextFont"></div>
+
+  </div>
+</template>
+
+<template data-block="export-body">
+  <p class="text-secondary small" data-i18n="exportDesc">Saves the text and all settings as a project file. A font you uploaded yourself is not included in the file.</p>
+  <div class="d-grid gap-2">
+    <button type="button" class="btn btn-primary" id="exportSaveBtn" data-bs-dismiss="modal"><i class="bi bi-save me-1"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+  </div>
+
+</template>

@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Testo e carattere",
+   "Scrivi il testo nella scheda «Testo e carattere» a sinistra (in basso su un telefono); l’anteprima a destra (in alto su un telefono) lo mostra subito. Scegli uno dei caratteri integrati o carica un tuo file di carattere (TTF, OTF, WOFF)."
+  ],
+  [
+   "Dimensione e stile",
+   "Imposta la dimensione in pixel, grassetto, corsivo e sottolineato. Grassetto e corsivo usano i veri file in grassetto e corsivo del carattere; se un carattere non li ha, il pulsante è disattivato."
+  ],
+  [
+   "Spaziature",
+   "La spaziatura cambia la distanza tra le lettere, l’interlinea la distanza tra le righe."
+  ],
+  [
+   "Condividi il testo",
+   "Il pulsante «Condividi il testo» accanto al testo lo invia ad altre app come file di testo: in un codice QR, come scritta su un video, nelle note di una fattura e altro. Scegliete l’app e il punto in «Dove inserirlo». Allo stesso modo qui si può aprire un file di testo o il testo degli appunti."
+  ],
+  [
+   "Annulla, registro e progetti",
+   "Annulla e Ripeti ripristinano le modifiche; il Registro elenca le azioni. Esporta salva testo e impostazioni in un progetto e Importa lo carica; il lavoro non salvato, compreso un carattere caricato, si può recuperare dalla finestra Importa."
+  ]
+ ]
+}

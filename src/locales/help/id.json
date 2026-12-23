@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Teks dan fon",
+   "Ketik teks Anda di kartu “Teks dan fon” di kiri (di bawah pada ponsel); pratinjau di kanan (di atas pada ponsel) langsung menampilkannya. Pilih salah satu fon bawaan atau unggah berkas fon Anda sendiri (TTF, OTF, WOFF)."
+  ],
+  [
+   "Ukuran dan gaya",
+   "Atur ukuran dalam piksel, tebal, miring dan garis bawah. Tebal dan miring memakai berkas tebal dan miring asli dari fon; bila fon tidak memilikinya, tombolnya nonaktif."
+  ],
+  [
+   "Jarak",
+   "Jarak huruf mengubah jarak antarhuruf, tinggi baris mengubah jarak antarbaris."
+  ],
+  [
+   "Bagikan teks",
+   "Tombol “Bagikan teks” di samping teks mengirimkannya ke aplikasi lain sebagai berkas teks: ke kode QR, sebagai tulisan pada video, ke catatan faktur, dan lainnya. Pilih aplikasi dan tempat di “Ditaruh di mana”. Dengan cara yang sama, berkas teks atau teks dari papan klip bisa dibuka di sini."
+  ],
+  [
+   "Urungkan, jurnal dan proyek",
+   "Urungkan dan Ulangi membatalkan perubahan; Jurnal mencatat tindakan. Ekspor menyimpan teks dan pengaturan sebagai proyek dan Impor memuatnya; pekerjaan yang belum disimpan, termasuk fon yang diunggah, dapat dipulihkan dari jendela Impor."
+  ]
+ ]
+}

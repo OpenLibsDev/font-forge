@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Tekst i czcionka",
+   "Wpisz tekst w karcie „Tekst i czcionka” po lewej (na telefonie u dołu); podgląd po prawej (na telefonie u góry) od razu go pokaże. Wybierz jedną z wbudowanych czcionek lub wgraj własny plik czcionki (TTF, OTF, WOFF)."
+  ],
+  [
+   "Rozmiar i styl",
+   "Ustaw rozmiar w pikselach, pogrubienie, kursywę i podkreślenie. Pogrubienie i kursywa używają prawdziwych plików pogrubionych i pochyłych czcionki; jeśli czcionka ich nie ma, przycisk jest wyłączony."
+  ],
+  [
+   "Odstępy",
+   "Odstęp między literami zmienia odległość między literami, a wysokość wiersza odległość między wierszami."
+  ],
+  [
+   "Udostępnij tekst",
+   "Przycisk „Udostępnij tekst” obok tekstu wysyła go do innych aplikacji jako plik tekstowy: do kodu QR, jako napis na wideo, do uwag faktury i nie tylko. Wybierz aplikację i miejsce w „Gdzie wstawić”. Tak samo można tu otworzyć plik tekstowy lub tekst ze schowka."
+  ],
+  [
+   "Cofanie, dziennik i projekty",
+   "Cofnij i Ponów wycofują zmiany; Dziennik pokazuje działania. Eksport zapisuje tekst i ustawienia jako projekt, a Import go wczytuje; niezapisaną pracę, także wgraną czcionkę, można przywrócić w oknie Importu."
+  ]
+ ]
+}

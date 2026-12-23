@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Texto e fonte",
+   "Escreva o texto no cartão “Texto e fonte” à esquerda (abaixo no celular); a visualização à direita (acima no celular) mostra-o de imediato. Escolha uma das fontes incluídas ou carregue seu próprio arquivo (TTF, OTF, WOFF)."
+  ],
+  [
+   "Tamanho e estilo",
+   "Defina o tamanho em pixels, negrito, itálico e sublinhado. Negrito e itálico usam os verdadeiros arquivos em negrito e itálico da fonte; se ela não os tiver, o botão fica desativado."
+  ],
+  [
+   "Espaçamento",
+   "O espaçamento entre letras muda a distância entre as letras e a altura da linha a distância entre as linhas."
+  ],
+  [
+   "Compartilhar texto",
+   "O botão “Compartilhar o texto” ao lado do texto o envia a outros aplicativos como arquivo de texto: para um QR code, como legenda num vídeo, para as observações de uma fatura e mais. Escolha o aplicativo e o lugar em “Onde colocar”. Do mesmo jeito dá para abrir aqui um arquivo de texto ou o texto da área de transferência."
+  ],
+  [
+   "Desfazer, diário e projetos",
+   "Desfazer e Refazer revertem alterações; o Registro lista as ações. Exportar salva o texto e as configurações em um projeto e Importar o carrega; o trabalho não salvo, incluindo uma fonte carregado, pode ser restaurado na janela Importar."
+  ]
+ ]
+}

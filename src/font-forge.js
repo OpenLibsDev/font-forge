@@ -100,6 +100,7 @@ function registerFamilyWeightFont(family, bytes, weight, style) {
    added via addBackend(). Low-level — most consumers want useFamily()
    instead, which resolves the right file for a family + bold/italic. */
 async function addFont(name, bytes) {
+    fontBytes[name] = bytes;
     const done = registeredIn[name] || (registeredIn[name] = {});
     const tasks = [];
     if (!done.browser) tasks.push(registerBrowserFont(name, bytes).then(function () { done.browser = true; }));
@@ -146,7 +147,7 @@ function defaultFamily(lang) {
 const DEFAULT_FAMILY = defaultFamily();
 
 /* Name, version and creation date shown by the font-forge page (footer, journal). */
-const APP = { name: "Font-Forge", version: "1.0.1", created: "2026-11-13" };
+const APP = { name: "Font-Forge", version: "1.1.0", created: "2026-11-13" };
 
 const families = {};
 
@@ -321,6 +322,7 @@ function resolveEmbeddedSrc(family, key, src, cache, weightStyle) {
         }).then(function (buf) { return new Uint8Array(buf); })
         : Promise.resolve(src);
     const resolved = p.then(function (bytes) {
+        if (weightStyle) keepFace(family, weightStyle.weight, weightStyle.style, bytes);
         return addFont(name, bytes).then(function (resolvedName) {
             if (weightStyle && resolvedName !== family) {
                 registerFamilyWeightFont(family, bytes, weightStyle.weight, weightStyle.style).catch(function () {});
@@ -435,8 +437,264 @@ async function useCatalogFont(name) {
     return addFont(name, bytes);
 }
 
+/* ===== The font files themselves, and text as outlines =====
+   For a consumer that needs the font data and not only its name: text as outlines in an SVG (a logo that looks the
+   same on every computer, with or without the font installed), a font embedded in a PDF or an SVG.
+   Every face this module has loaded is kept with the weight and style it was registered with, and a family +
+   CSS weight/style picks the face the way the browser does (CSS font matching), so the outline is the face the
+   page draws with. The letters are set by HarfBuzz (harfbuzzjs, MIT), the text engine browsers themselves use:
+   kerning, ligatures, joined Arabic letters, Indic syllables come out as on the page, for every script.
+     fontFile(family, { weight, style })        -> Uint8Array | null   a face already loaded (useFamily() loads it)
+     loadFontFile(family, { weight, style })    -> Promise<Uint8Array | null>   loads it first
+     outlineFont(family, { weight, style })     -> Promise<Outliner | null>
+         Outliner: hasChar(ch) — the face has a glyph for every code point of ch;
+                   path(text, x, y, size) — SVG path data of the text set in this face at size px, baseline from (x, y);
+                   advance(text, size) — its width in px
+     textOutline(text, { family, weight, style, size, x, y }) -> Promise<{ d, width, missing } | null>
+   null: no file at hand (a system font such as Arial) or a format HarfBuzz does not read (WOFF, WOFF2).
+   harfbuzzjs is loaded only when an outline is asked for: the page's import map needs "harfbuzzjs". */
+const fontBytes = {};   // registered name -> bytes
+const faceList = {};    // family -> [{ weight, style, bytes }]
+function keepFace(family, weight, style, bytes) {
+    const list = faceList[family] || (faceList[family] = []);
+    const w = Number(weight) || 400, st = style === "italic" || style === "oblique" ? style : "normal";
+    if (!list.some(function (f) { return f.weight === w && f.style === st; })) list.push({ weight: w, style: st, bytes: bytes });
+}
+function cssWeight(w) {
+    if (w === "bold" || w === "bolder") return 700;
+    if (w === "lighter") return 300;
+    const n = parseInt(w, 10);
+    return isFinite(n) ? Math.max(1, Math.min(1000, n)) : 400;
+}
+/* CSS font matching (CSS Fonts 4: font-style, then font-weight) over the faces of a family */
+function matchFace(list, weight, style) {
+    if (!list || !list.length) return null;
+    const order = style === "italic" ? ["italic", "oblique", "normal"] : style === "oblique" ? ["oblique", "italic", "normal"] : ["normal", "oblique", "italic"];
+    let pool = null;
+    for (let i = 0; i < order.length && !pool; i++) { const p = list.filter(function (f) { return f.style === order[i]; }); if (p.length) pool = p; }
+    const w = cssWeight(weight);
+    const asc = function (a, b) { return a.weight - b.weight; }, desc = function (a, b) { return b.weight - a.weight; };
+    const at = function (fn) { return pool.filter(fn); };
+    const exact = at(function (f) { return f.weight === w; });
+    if (exact.length) return exact[0];
+    let seq;
+    if (w >= 400 && w <= 500) seq = at(function (f) { return f.weight > w && f.weight <= 500; }).sort(asc).concat(at(function (f) { return f.weight < w; }).sort(desc), at(function (f) { return f.weight > 500; }).sort(asc));
+    else if (w < 400) seq = at(function (f) { return f.weight < w; }).sort(desc).concat(at(function (f) { return f.weight > w; }).sort(asc));
+    else seq = at(function (f) { return f.weight > w; }).sort(asc).concat(at(function (f) { return f.weight < w; }).sort(desc));
+    return seq[0] || null;
+}
+function fontFile(family, opts) {
+    opts = opts || {};
+    const f = matchFace(faceList[family], opts.weight, opts.style);
+    return f ? f.bytes : (fontBytes[family] || null);
+}
+async function loadFontFile(family, opts) {
+    opts = opts || {};
+    const fam = families[family];
+    if (fam && fam.kind !== "system") {
+        const bold = cssWeight(opts.weight) >= 600, italic = opts.style === "italic" || opts.style === "oblique";
+        await useFamily(family, { bold: bold, italic: italic }).catch(function () {});
+        if (bold) await useFamily(family, { bold: false, italic: italic }).catch(function () {});   // the faces to match among
+    }
+    return fontFile(family, opts);
+}
+let hbLib = null;
+function harfbuzz() {
+    if (!hbLib) hbLib = import("harfbuzzjs").catch(function (e) { hbLib = null; throw new Error('font-forge: add "harfbuzzjs" to the page import map (' + (e && e.message || e) + ")"); });
+    return hbLib;
+}
+function num2(v) { const r = Math.round(v * 100) / 100; return String(r === 0 ? 0 : r); }
+function makeOutliner(hb, font, upem) {
+    const glyphs = new Map();   // glyph id -> its outline commands in font units (y up)
+    function glyph(gid) { let g = glyphs.get(gid); if (!g) { g = font.glyphToJson(gid); glyphs.set(gid, g); } return g; }
+    function shaped(text) {
+        const buf = new hb.Buffer();
+        buf.addText(String(text));
+        buf.guessSegmentProperties();   // direction, script and language from the text itself
+        hb.shape(font, buf);
+        return buf.getGlyphInfosAndPositions();
+    }
+    return {
+        hasChar: function (ch) {
+            for (const c of String(ch)) { const g = font.nominalGlyph(c.codePointAt(0)); if (!g) return false; }
+            return true;
+        },
+        advance: function (text, size) { return shaped(text).reduce(function (a, g) { return a + g.xAdvance; }, 0) * (size / upem); },
+        path: function (text, x, y, size) {
+            const k = size / upem; let pen = 0, d = "";
+            shaped(text).forEach(function (g) {
+                const ox = x + (pen + g.xOffset) * k, oy = y - g.yOffset * k;
+                glyph(g.codepoint).forEach(function (c) {
+                    d += c.type;
+                    for (let i = 0; i < c.values.length; i += 2) d += (i ? " " : "") + num2(ox + c.values[i] * k) + "," + num2(oy - c.values[i + 1] * k);
+                });
+                pen += g.xAdvance;
+            });
+            return d;
+        }
+    };
+}
+const outliners = new WeakMap();   // bytes -> Outliner | null
+async function outlineFont(family, opts) {
+    const bytes = await loadFontFile(family, opts);
+    if (!bytes) return null;
+    if (outliners.has(bytes)) return outliners.get(bytes);
+    let o = null;
+    const sig = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+    if (sig !== "wOFF" && sig !== "wOF2") {
+        const hb = await harfbuzz();
+        try {
+            const buf = bytes.buffer ? bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) : bytes;
+            const face = new hb.Face(new hb.Blob(buf), 0), font = new hb.Font(face);
+            if (face.upem > 0) o = makeOutliner(hb, font, face.upem);
+        } catch (e) { o = null; }
+    }
+    outliners.set(bytes, o);
+    return o;
+}
+/* The outline of `text` set in a family at `size` px with its baseline starting at (x, y): SVG path data, the advance
+   width and the characters the face has no glyph for (a caller may keep those as text, for the browser's fallback font). */
+async function textOutline(text, opts) {
+    opts = opts || {};
+    const o = await outlineFont(opts.family || DEFAULT_FAMILY, opts);
+    if (!o) return null;
+    const size = opts.size || 48, str = String(text == null ? "" : text);
+    const missing = Array.from(str).filter(function (ch) { return /\S/.test(ch) && !o.hasChar(ch); });
+    return { d: o.path(str, opts.x || 0, opts.y || 0, size), width: o.advance(str, size), missing: missing };
+}
+
+/* ===== fabric.js canvases: their SVG with the text as outlines =====
+     fabricSVG(canvas, toSVG, { skip, onError }) -> Promise<string>
+   toSVG: () => canvas.toSVG(…) as the page wants it; skip(object) -> true: an object left out (an artboard);
+   onError(error): a face that could not be read (each message once). The text comes out as the real glyphs' outlines,
+   set by HarfBuzz as on the canvas, so the picture looks the same on every computer, with or without the fonts.
+   Each run of letters fabric writes as one <tspan> is outlined from where fabric placed its first letter; a letter the
+   face has no glyph for (a "★" in Oswald) stays <text> at fabric's place for it (the viewer draws it with a fallback
+   font, as the canvas does), and so does a run in a font without a file at hand (a system font such as Arial). Text on
+   a path and a line mixing right-to-left and left-to-right writing (its order is the browser's bidirectional
+   algorithm) stay <text>, with their font files embedded. fabric itself is not imported: the canvas's own text
+   objects are patched while toSVG runs, and put back after. */
+const RTL_RE = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+const LTR_RE = /[0-9A-Za-z\u00C0-\u02AF\u0370-\u052F\u0900-\u0DFF\u0F00-\u0FFF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+function mixedDirection(text) { return String(text || "").split("\n").some(function (l) { return RTL_RE.test(l) && LTR_RE.test(l); }); }
+function fabricTexts(canvas, skip) {
+    const out = [];
+    const walk = function (o) { if (skip && skip(o)) return; if (o._objects) o._objects.forEach(walk); else if (o.text !== undefined && o._textLines) out.push(o); };
+    canvas.getObjects().forEach(walk);
+    return out;
+}
+function runFace(o, st) { st = st || {}; return { family: st.fontFamily || o.fontFamily, weight: st.fontWeight || o.fontWeight, style: st.fontStyle || o.fontStyle }; }
+function faceKey(r) { return r.family + "|" + (r.weight || "normal") + "|" + (r.style || "normal"); }
+function runsOf(o) {   // an object's own face and its letters' own faces
+    const runs = [runFace(o)];
+    if (o.styles) Object.keys(o.styles).forEach(function (l) { Object.keys(o.styles[l]).forEach(function (c) { runs.push(runFace(o, o.styles[l][c])); }); });
+    return runs;
+}
+function base64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+function fontMime(bytes) { const t = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]); return t === "wOF2" ? "font/woff2" : t === "wOFF" ? "font/woff" : t === "OTTO" ? "font/otf" : "font/ttf"; }
+function xmlEsc(t) { return String(t).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+/* underline / line-through / overline of outlined text: the bars fabric paints on the canvas (_renderTextDecoration) */
+function decorationRects(o) {
+    const types = ["underline", "linethrough", "overline"].filter(function (t) { return o[t]; });
+    if (!types.length) return "";
+    const cs = o._getWidthOfCharSpacing ? o._getWidthOfCharSpacing() : 0;
+    let out = "", top = -o.height / 2;
+    for (let i = 0; i < o._textLines.length; i++) {
+        const hl = o.getHeightOfLine(i), w = o.getLineWidth(i) - cs;
+        const left = -o.width / 2 + o._getLineLeftOffset(i), base = top + hl / o.lineHeight * (1 - o._fontSizeFraction), size = o.getHeightOfChar(i, 0);
+        if (w > 0) types.forEach(function (t) { out += '<rect x="' + left.toFixed(2) + '" y="' + (base + o.offsets[t] * size).toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + (o.fontSize / 15).toFixed(2) + '" style="stroke:none"/>'; });
+        top += hl;
+    }
+    return out;
+}
+function outlinedTexts(texts, fonts, embed, fn) {
+    const KEYS = ["_toSVG", "_setSVGTextLineText", "_createTextCharSpan", "_wrapSVGTextAndBg"];
+    const kept = [];
+    texts.forEach(function (o) {
+        const own = {}; KEYS.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(o, k)) own[k] = o[k]; });
+        kept.push([o, own]);
+        const toSVG0 = o._toSVG, line0 = o._setSVGTextLineText, span0 = o._createTextCharSpan, wrap0 = o._wrapSVGTextAndBg;
+        const fontOf = function (st) { return fonts.get(faceKey(runFace(o, st))) || null; };
+        const textEl = function (st, str, x, y) {
+            const r = runFace(o, st), size = st.fontSize || o.fontSize;
+            return '<text xml:space="preserve" x="' + num2(x) + '" y="' + num2(y) + '" font-family="' + xmlEsc(String(r.family).replace(/"/g, "'")) + ', sans-serif" font-size="' + size
+                + '" font-weight="' + (r.weight || "normal") + '" font-style="' + (r.style || "normal") + '">' + xmlEsc(str) + "</text>";
+        };
+        let outline = false, lineAt = 0, lineLeft = 0, idx = 0;
+        o._toSVG = function () {
+            outline = !this.path && this.direction !== "rtl" && !mixedDirection(this.text);
+            if (!outline) runsOf(this).forEach(function (r) { const bytes = fontFile(r.family, { weight: r.weight, style: r.style }); if (bytes) embed.set(faceKey(r), Object.assign({ bytes: bytes }, r)); });
+            return toSVG0.apply(this, arguments);
+        };
+        o._setSVGTextLineText = function (textSpans, lineIndex, textLeftOffset) {
+            lineAt = lineIndex; lineLeft = textLeftOffset; idx = 0;
+            return line0.apply(this, arguments);
+        };
+        o._createTextCharSpan = function (run, styleDecl, left, top) {
+            if (!outline) return span0.apply(this, arguments);
+            // the letters (graphemes) of this run in fabric's line, with the places fabric gave them (__charBounds)
+            const line = this._textLines[lineAt], bounds = this.__charBounds[lineAt], start = idx, g = [];
+            for (let n = 0; n < run.length && start + g.length < line.length; ) { const gr = line[start + g.length]; g.push(gr); n += gr.length; }
+            idx += g.length;
+            const font = fontOf(styleDecl), size = styleDecl.fontSize || this.fontSize, y = top + (styleDecl.deltaY || 0);
+            const xOf = function (k) { return k === 0 ? left : lineLeft + bounds[start + k].left; };
+            if (!font) return textEl(styleDecl, run, left, y);
+            const st = this.getSvgSpanStyles({ fill: styleDecl.fill, stroke: styleDecl.stroke, strokeWidth: styleDecl.strokeWidth }, false);
+            // the letters in runs: those the face has (outlined together, so kerning, ligatures and joining stay) and
+            // those it has not (one <text> per run, so the viewer's fallback font joins them as the canvas does)
+            let out = "", seg = "", segAt = 0, segHas = true;
+            const flush = function () {
+                if (!seg) return;
+                if (segHas) { const d = font.path(seg, xOf(segAt), y, size); if (d) out += '<path d="' + d + '"' + (st ? ' style="' + st + '"' : "") + "/>"; }
+                else { const t = textEl(styleDecl, seg, xOf(segAt), y); out += st ? '<g style="' + st + '">' + t + "</g>" : t; }
+                seg = "";
+            };
+            g.forEach(function (gr, k) {
+                const has = !/\S/.test(gr) ? (seg ? segHas : true) : font.hasChar(gr);
+                if (seg && has !== segHas) flush();
+                if (!seg) { segAt = k; segHas = has; }
+                seg += gr;
+            });
+            flush();
+            return out;
+        };
+        o._wrapSVGTextAndBg = function (textAndBg) {
+            if (!outline) return wrap0.apply(this, arguments);
+            return [textAndBg.textBgRects.join(""), '\t\t<g style="', this.getSvgStyles(true), '"', this.addPaintOrder(), " >", textAndBg.textSpans.join(""), decorationRects(this), "</g>\n"];
+        };
+    });
+    try { return fn(); }
+    finally { kept.forEach(function (x) { KEYS.forEach(function (k) { if (k in x[1]) x[0][k] = x[1][k]; else delete x[0][k]; }); }); }
+}
+async function fabricSVG(canvas, toSVG, opts) {
+    opts = opts || {};
+    const texts = fabricTexts(canvas, opts.skip), fonts = new Map(), embed = new Map(), said = new Set();
+    for (const o of texts) for (const r of runsOf(o)) {
+        const k = faceKey(r);
+        if (fonts.has(k)) continue;
+        let font = null;
+        try { font = await outlineFont(r.family, { weight: r.weight, style: r.style }); }
+        catch (e) { const m = String(e && e.message || e); if (opts.onError && !said.has(m)) { said.add(m); try { opts.onError(e); } catch (_) {} } }
+        fonts.set(k, font);
+    }
+    let svg = String(outlinedTexts(texts, fonts, embed, toSVG));
+    if (embed.size) {
+        const css = Array.from(embed.values()).map(function (f) {
+            return "@font-face{font-family:'" + String(f.family).replace(/'/g, "") + "';font-weight:" + (f.weight || "normal") + ";font-style:" + (f.style || "normal")
+                + ";src:url(data:" + fontMime(f.bytes) + ";base64," + base64(f.bytes) + ")}";
+        }).join("");
+        svg = svg.indexOf("</defs>") >= 0 ? svg.replace("</defs>", "<style>" + css + "</style>\n</defs>") : svg.replace(/(<svg\b[^>]*>)/, "$1<defs><style>" + css + "</style></defs>");
+    }
+    return svg;
+}
+
 const FontForge = {
     addFont: addFont,
+    fontFile: fontFile,
+    loadFontFile: loadFontFile,
+    outlineFont: outlineFont,
+    textOutline: textOutline,
+    fabricSVG: fabricSVG,
     addFontFile: addFontFile,
     listRegisteredFonts: listRegisteredFonts,
     isRegistered: isRegistered,
@@ -520,6 +778,7 @@ defineSystemFamily("Impact");
 export default FontForge;
 export {
     addFont, addFontFile, listRegisteredFonts, isRegistered,
+    fontFile, loadFontFile, outlineFont, textOutline, fabricSVG,
     addBackend, removeBackend,
     defineFamily, defineGoogleFamily, defineSystemFamily, listFamilies, useFamily, setUrls,
     registerCatalogFont, listCatalogFonts, useCatalogFont,

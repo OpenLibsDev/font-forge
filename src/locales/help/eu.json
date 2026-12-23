@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Testua eta letra-tipoa",
+   "Idatzi testua ezkerreko «Testua eta letra-tipoa» txartelean (telefonoan behean); eskuineko aurrebistak (telefonoan goian) berehala erakusten du. Aukeratu barneko letra-tipoetako bat edo igo zure letra-tipo fitxategia (TTF, OTF, WOFF)."
+  ],
+  [
+   "Tamaina eta estiloa",
+   "Ezarri tamaina pixeletan, lodia, etzana eta azpimarratua. Lodiak eta etzanak letra-tipoaren benetako fitxategi lodi eta etzanak erabiltzen dituzte; letra-tipoak ez baditu, botoia desaktibatuta dago."
+  ],
+  [
+   "Tarteak",
+   "Letren arteko tarteak letren arteko distantzia aldatzen du, lerro-altuerak lerroen artekoa."
+  ],
+  [
+   "Partekatu testua",
+   "Testuaren ondoko «Partekatu testua» botoiak beste aplikazioetara bidaltzen du testu-fitxategi gisa: QR kode batera, bideo bateko idazkun gisa, faktura baten oharretara eta abar. Aukeratu aplikazioa eta lekua «Non jarri» atalean. Era berean, testu-fitxategi bat edo arbeleko testua ireki daiteke hemen."
+  ],
+  [
+   "Desegin, egunkaria eta proiektuak",
+   "Desegin eta Berregin aukerek aldaketak atzera egiten dituzte; Egunkariak ekintzak erakusten ditu. Esportatuk testua eta ezarpenak proiektu gisa gordetzen ditu eta Inportatuk kargatzen du; gorde gabeko lana, igotako letra-tipoa barne, Inportatu leihoan berreskura daiteke."
+  ]
+ ]
+}

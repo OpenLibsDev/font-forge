@@ -1,10 +1,15 @@
-# FontForge
+# Font preview
 
 **Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes.**
 
-[Live demo](https://openlibs.dev/en/app/font-forge/) · [Documentation](https://openlibs.dev/en/lib/font-forge/) · [npm](https://www.npmjs.com/package/@openlibsdev/font-forge) · [All packages of @openlibsdev](https://www.npmjs.com/org/openlibsdev) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
+[Live app](https://openlibs.dev/en/app/font-forge/) · [Documentation](https://openlibs.dev/en/lib/font-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/font-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
-An ES module without a UI, the engine of the free [Font preview app](https://openlibs.dev/en/app/font-forge/) on OpenLibs. It runs in the browser; files are processed locally and are not uploaded anywhere. The library has no interface texts, so the language of your UI is up to you.
+`@openlibsdev/font-forge` is the code of the free [Font preview](https://openlibs.dev/en/app/font-forge/) app on OpenLibs, in two parts:
+
+- **the library** — `import FontForge from "@openlibsdev/font-forge"`: an ES module with no interface and no texts, for your own UI;
+- **the app** — `import { init } from "@openlibsdev/font-forge/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
+
+It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
 
 ## Install
 
@@ -12,34 +17,15 @@ An ES module without a UI, the engine of the free [Font preview app](https://ope
 npm install @openlibsdev/font-forge
 ```
 
-```js
-import FontForge from "@openlibsdev/font-forge";
+The app also needs `@openlibsdev/app-kit` and `bootstrap`:
+
+```sh
+npm install @openlibsdev/app-kit bootstrap
 ```
 
-Or straight in a page, without a build step (jsDelivr resolves the dependencies):
+Or install nothing: the import maps below load everything from jsDelivr.
 
-```html
-<script type="module">
-  import FontForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.0.1/+esm";
-</script>
-```
-
-### Files loaded at run time
-
-The library loads some files only when they are needed (`google-fonts/`, `dejavu-fonts/`). It finds them through the page's import map, so add these entries (or point them at your own copies):
-
-```html
-<script type="importmap">
-{
-  "imports": {
-    "google-fonts/": "https://fonts.googleapis.com/",
-    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/"
-  }
-}
-</script>
-```
-
-## Usage
+## The library
 
 ```js
 import FontForge from "@openlibsdev/font-forge";
@@ -50,38 +36,173 @@ const ctx = document.createElement("canvas").getContext("2d");
 ctx.font = `32px "${name}"`;
 ```
 
-## API
+Without a build step:
 
-- `FontForge.useFamily(family, opts)` — Loads a family style ({bold, italic}) and returns the font name to use.
-- `FontForge.defineGoogleFamily(name, weights)` — Defines a family from Google Fonts with the given weights.
-- `FontForge.defineSystemFamily(name)` — Defines a system font family.
-- `FontForge.defineFamily(name, variants, opts)` — Defines a family from your own files.
-- `FontForge.listFamilies()` — Lists the defined families.
+```html
+<script type="module">
+  import FontForge from "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/+esm";
+</script>
+```
+
+### Files loaded at run time
+
+Some files are loaded only when they are needed (`dejavu-fonts/`, `google-fonts/`). The library finds them through the page's import map, so add these entries (or point them at your own copies):
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+    "google-fonts/": "https://fonts.googleapis.com/"
+  }
+}
+</script>
+```
+
+### API
+
+- `FontForge.DEFAULT_FAMILY` — Family used when none is given: Zakon Text on Ukrainian, English, Polish and Indonesian pages, DejaVu Sans on all others.
+- `FontForge.TEXT_DEFAULTS` — Default values of a text block: text, family, bold, italic, underline, size, letter spacing, line height.
+- `FontForge.addBackend(key, fn)` — Adds an engine that receives every registered font (as image-forge does for ImageMagick).
 - `FontForge.addFont(name, bytes)` — Registers a font from bytes.
 - `FontForge.addFontFile(file)` — Registers a font from a file chosen by the user.
+- `FontForge.defaultFamily(lang)` — The default family for a language ("uk", "de"…; without one, the page's language): Zakon Text where it has every letter (Ukrainian, English, Polish, Indonesian), otherwise DejaVu Sans.
+- `FontForge.defineFamily(name, variants, opts)` — Defines a family from your own files.
+- `FontForge.defineGoogleFamily(name, weights)` — Defines a family from Google Fonts with the given weights.
+- `FontForge.defineSystemFamily(name)` — Defines a system font family.
+- `FontForge.fabricSVG(canvas, toSVG, opts)` — The SVG of a fabric.js canvas with its text as the real glyphs' outlines, set by HarfBuzz as on the canvas: fabricSVG(canvas, () => canvas.toSVG(), { skip, onError }) gives a Promise of the markup.
+- `FontForge.fontFile(family, opts)` — The file (bytes) of a face already loaded, for a family and a CSS weight and style; null when there is none.
 - `FontForge.isRegistered(name)` — Whether a font is registered.
-- `FontForge.addBackend(key, fn)` — Adds an engine that receives every registered font (as image-forge does for ImageMagick).
+- `FontForge.listCatalogFonts()` — Names of the fonts added to the catalog with registerCatalogFont (loaded only when used).
+- `FontForge.listFamilies()` — Lists the defined families.
+- `FontForge.listRegisteredFonts()` — Names of the fonts already registered in the browser.
+- `FontForge.loadFontFile(family, opts)` — Loads the face of a family for a CSS weight and style and gives its file (bytes); null for a system font.
+- `FontForge.outlineFont(family, opts)` — The face as outlines, set by HarfBuzz as browsers set text: hasChar(ch), path(text, x, y, size) as SVG path data, advance(text, size); null without a file.
+- `FontForge.registerCatalogFont(name, url)` — Adds a font to the catalog by name and file address without loading it; useCatalogFont loads it later.
 - `FontForge.removeBackend(key)` — Removes an engine.
 - `FontForge.setUrls(o)` — Sets the addresses of font files.
-- `FontForge.DEFAULT_FAMILY` — Family used when none is given: Zakon Text on Ukrainian, English, Polish and Indonesian pages, DejaVu Sans on all others.
-- `FontForge.defaultFamily(lang)` — The default family for a language ("uk", "de"…; without one, the page's language): Zakon Text where it has every letter (Ukrainian, English, Polish, Indonesian), otherwise DejaVu Sans.
-- `FontForge.TEXT_DEFAULTS` — Default values of a text block: text, family, bold, italic, underline, size, letter spacing, line height.
-- `FontForge.listCatalogFonts()` — Names of the fonts added to the catalog with registerCatalogFont (loaded only when used).
-- `FontForge.listRegisteredFonts()` — Names of the fonts already registered in the browser.
-- `FontForge.registerCatalogFont(name, url)` — Adds a font to the catalog by name and file address without loading it; useCatalogFont loads it later.
 - `FontForge.textFontData` — Data for a text and font block: the font list, loading a font style, adding a font file, the block's labels in a language and the default values.
 - `FontForge.textFontTexts(lang)` — Labels of the text and font block in the given language (English for a missing language).
+- `FontForge.textOutline(text, opts)` — A text in a family's real glyphs as SVG path data, set by HarfBuzz: { d, width, missing } (missing: the letters the face has no glyph for).
 - `FontForge.useCatalogFont(name)` — Loads and registers a catalog font on first use and returns its name.
-
+- `FontForge.useFamily(family, opts)` — Loads a family style ({bold, italic}) and returns the font name to use.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/font-forge/ · TypeScript types: `index.d.ts`.
 
+## The app
 
-## Browser support
+The whole app in a page of yours: Bootstrap 5.3 for the look, an import map for the modules, an element where the app goes.
 
-Current Chrome, Edge, Firefox and Safari (desktop and mobile). The library is an ES module and needs a browser or a bundler that resolves bare imports.
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
+      "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
+      "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
+      "@openlibsdev/app-kit": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/app-kit/app-kit.js",
+      "@openlibsdev/app-kit/shared/": "https://cdn.jsdelivr.net/npm/@openlibsdev/app-kit@1.0.0/src/shared/",
+      "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
+      "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
+      "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@imagemagick/magick-wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/index.js",
+      "@imagemagick/magick-wasm/magick.wasm": "https://cdn.jsdelivr.net/npm/@imagemagick/magick-wasm@0.0.35/dist/magick.wasm",
+      "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/+esm",
+      "@simonwep/pickr": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/pickr.min.mjs",
+      "@simonwep/pickr/dist/themes/classic.min.css": "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.10.2/dist/themes/classic.min.css",
+      "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js",
+      "dejavu-fonts/": "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/",
+      "google-fonts/": "https://fonts.googleapis.com/",
+      "harfbuzzjs": "https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/index.mjs",
+      "imagetracerjs": "https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/+esm",
+      "jspdf": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="container py-3">
+    <div data-ol-mount></div>
+  </main>
+  <script type="module">
+    import { init } from "@openlibsdev/font-forge/ui";
+    const app = await init({ lang: "en" });
+  </script>
+</body>
+</html>
+```
 
+`init(options)` builds the app and resolves with it (`App` in `ui.d.ts`):
+
+- `lang` — the language of its texts, one of the 29 below; `"en"` by default;
+- `mount` — where it goes: an element or a CSS selector; by default the element with `data-ol-mount`, else the end of `<body>`;
+- `template` — the address of your own template (see below).
+
+The running app: `app.setLang("de")`, `app.log("ok", "Done")`, `app.project()` (the project as an object), `app.exportProject()`, `app.openProject(data)`, `app.t(key)` …
+
+### Language and theme
+
+The texts come in 29 languages: `ar`, `bo`, `ca`, `cs`, `de`, `en`, `es`, `eu`, `fa`, `fr`, `he`, `hi`, `hr`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `pl`, `pt`, `pt-BR`, `ro`, `ru`, `sq`, `tr`, `uk`, `zh-Hans`, `zh-Hant`. Switch without a reload with `app.setLang(code)` or with the event the OpenLibs apps listen to:
+
+```js
+document.dispatchEvent(new CustomEvent("app:lang", { detail: { code: "de" } }));
+```
+
+The app sets `<html lang dir>`: Arabic, Hebrew and Persian go right to left.
+
+The light or dark look is Bootstrap's `data-bs-theme` on `<html>`. After you switch it, tell the app, so that what it draws itself (canvases, previews) follows:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+document.dispatchEvent(new CustomEvent("app:theme", { detail: { mode: "dark", dark: true } }));
+```
+
+### The template
+
+The app's markup is `src/font-forge_tpl.html`: blocks (`<template data-block="name">`) that go into App-Kit's frame — the title bar, the toolbar, the "Settings" and "Result" cards, the windows. Its texts are keys (`data-i18n="key"`), filled from `src/locales/<lang>.json`.
+
+- **One block of your own**: put `<template data-block="name">…</template>` into your page; the app takes it instead of its own.
+- **A template of your own**: copy `src/font-forge_tpl.html`, change it, and pass its address: `init({ template: "/my/font-forge_tpl.html" })`.
+- **Only some blocks**: a template that builds on this one gives only the blocks it changes: `<template data-extends="@openlibsdev/font-forge/src/font-forge_tpl.html"></template>` and then its blocks (the address is found through the import map).
+
+Keep the `id` and `data-*` attributes the code uses; the classes and the layout are yours. The common styles are `src/shared/layout.css` of App-Kit (linked by the app when the page does not), its own are in `src/font-forge.css`.
+
+### Demo
+
+`demo/index.html` is a page with the app, a light / dark switch and a language menu. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+It loads the package's own files from `../src/` and the rest from jsDelivr.
+
+## Dependencies
+
+| Package | Version | License |
+|---|---|---|
+| [@imagemagick/magick-wasm](https://github.com/dlemstra/magick-wasm) | 0.0.35 | Apache-2.0 |
+| [@popperjs/core](https://github.com/floating-ui/floating-ui) | 2.11.8 | MIT |
+| [@simonwep/pickr](https://github.com/simonwep/pickr#readme) | 1.10.2 | MIT |
+| [bootstrap](https://getbootstrap.com/) | 5.3.9 | MIT |
+| [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
+| [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
+| [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
+| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
+| [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
+
+Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
 
 ## License
 
-MIT © OpenLibsDev. Third-party dependencies keep their own licenses (listed above).
+MIT © 2026 OpenLibs team · [openlibs.dev](https://openlibs.dev)

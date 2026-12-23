@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Texto y fuente",
+   "Escribe tu texto en la tarjeta «Texto y fuente» a la izquierda (abajo en un teléfono); la vista previa a la derecha (arriba en un teléfono) lo muestra al instante. Elige una de las fuentes integradas o sube tu propio archivo de fuente (TTF, OTF, WOFF)."
+  ],
+  [
+   "Tamaño y estilo",
+   "Fija el tamaño en píxeles, negrita, cursiva y subrayado. Negrita y cursiva usan los archivos reales en negrita y cursiva de la fuente; si una fuente no los tiene, el botón queda desactivado."
+  ],
+  [
+   "Espaciado",
+   "El espaciado entre letras cambia la distancia entre las letras y la altura de línea la distancia entre las líneas."
+  ],
+  [
+   "Compartir texto",
+   "El botón «Compartir el texto» junto al texto lo envía a otras aplicaciones como archivo de texto: a un código QR, como rótulo de un vídeo, a las notas de una factura y más. Elija la aplicación y el lugar en «Dónde ponerlo». Del mismo modo puede abrir aquí un archivo de texto o el texto del portapapeles."
+  ],
+  [
+   "Deshacer, diario y proyectos",
+   "Deshacer y Rehacer revierten los cambios; el Diario muestra las acciones. Exportar guarda el texto y los ajustes en un proyecto e Importar lo carga; el trabajo sin guardar, incluida una fuente subida, se puede restaurar desde la ventana Importar."
+  ]
+ ]
+}

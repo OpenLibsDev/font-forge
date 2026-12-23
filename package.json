@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/font-forge",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes.",
   "type": "module",
   "main": "./src/font-forge.js",
@@ -10,11 +10,19 @@
     ".": {
       "types": "./index.d.ts",
       "import": "./src/font-forge.js"
-    }
+    },
+    "./ui": {
+      "types": "./ui.d.ts",
+      "import": "./src/font-forge_ui.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "demo",
     "index.d.ts",
+    "ui.d.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -26,17 +34,33 @@
     "openlibs",
     "esm",
     "browser",
+    "bootstrap",
+    "i18n",
     "font",
     "forge"
   ],
   "license": "MIT",
-  "author": "OpenLibsDev",
-  "homepage": "https://openlibs.dev/en/app/font-forge/",
+  "author": {
+    "name": "OpenLibs",
+    "url": "https://openlibs.dev"
+  },
+  "homepage": "https://openlibs.dev/en/lib/font-forge/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenLibsDev/font-forge.git"
   },
   "bugs": {
     "url": "https://github.com/OpenLibsDev/font-forge/issues"
+  },
+  "dependencies": {
+    "harfbuzzjs": "^1.6.4"
+  },
+  "peerDependencies": {
+    "@openlibsdev/app-kit": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@openlibsdev/app-kit": {
+      "optional": true
+    }
   }
 }

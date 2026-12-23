@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Text and font",
+   "Type your text in the “Text and font” card on the left (below on a phone); the preview on the right (on top on a phone) shows it at once. Choose one of the built-in fonts or upload your own font file (TTF, OTF, WOFF)."
+  ],
+  [
+   "Size and style",
+   "Set the size in pixels, bold, italic and underline. Bold and italic use the real bold and italic files of the font; when a font has none, the button is off."
+  ],
+  [
+   "Spacing",
+   "Letter spacing changes the distance between letters, line height the distance between lines."
+  ],
+  [
+   "Share text",
+   "The “Share the text” button next to the text sends it to other apps as a text file: into a QR code, a caption on a video, invoice notes and more. Choose the app and the place in “Where to put it”. A text file or text from the clipboard can be opened here the same way."
+  ],
+  [
+   "Undo, journal and projects",
+   "Undo and Redo roll changes back; the Journal lists actions. Export saves the text and the settings as a project and Import loads it; unsaved work, including an uploaded font, can be restored from the Import window."
+  ]
+ ]
+}

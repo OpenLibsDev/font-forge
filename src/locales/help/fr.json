@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Texte et police",
+   "Saisissez votre texte dans la carte « Texte et police » à gauche (en bas sur un téléphone) ; l’aperçu à droite (en haut sur un téléphone) l’affiche aussitôt. Choisissez une des polices intégrées ou importez votre propre fichier de police (TTF, OTF, WOFF)."
+  ],
+  [
+   "Taille et style",
+   "Réglez la taille en pixels, gras, italique et souligné. Gras et italique utilisent les vrais fichiers gras et italiques de la police ; si une police n’en a pas, le bouton est désactivé."
+  ],
+  [
+   "Espacements",
+   "L’espacement des lettres change la distance entre les lettres, la hauteur de ligne la distance entre les lignes."
+  ],
+  [
+   "Partager le texte",
+   "Le bouton « Partager le texte » à côté du texte l’envoie aux autres applications comme fichier texte : dans un QR code, en légende sur une vidéo, dans les notes d’une facture, etc. Choisissez l’application et l’endroit dans « Où l’insérer ». De la même façon, on peut ouvrir ici un fichier texte ou le texte du presse-papiers."
+  ],
+  [
+   "Annuler, journal et projets",
+   "Annuler et Rétablir reviennent sur les changements ; le Journal liste les actions. Exporter enregistre le texte et les réglages dans un projet et Importer le charge ; le travail non enregistré, y compris une police importée, peut être restauré depuis la fenêtre Importer."
+  ]
+ ]
+}

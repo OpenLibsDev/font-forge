@@ -1,0 +1,24 @@
+{
+ "sections": [
+  [
+   "Text und Schrift",
+   "Geben Sie Ihren Text in der Karte „Text und Schrift“ links ein (auf dem Handy unten); die Vorschau rechts (auf dem Handy oben) zeigt ihn sofort. Wählen Sie eine der integrierten Schriften oder laden Sie eine eigene Schriftdatei hoch (TTF, OTF, WOFF)."
+  ],
+  [
+   "Größe und Stil",
+   "Legen Sie die Größe in Pixeln, fett, kursiv und unterstrichen fest. Fett und kursiv verwenden die echten fetten und kursiven Dateien der Schrift; hat eine Schrift keine, ist die Taste deaktiviert."
+  ],
+  [
+   "Abstände",
+   "Der Zeichenabstand ändert den Abstand zwischen den Buchstaben, die Zeilenhöhe den Abstand zwischen den Zeilen."
+  ],
+  [
+   "Text teilen",
+   "Die Schaltfläche „Text teilen“ neben dem Text sendet ihn als Textdatei an andere Apps: in einen QR-Code, als Beschriftung auf ein Video, in Rechnungsnotizen und mehr. Wählen Sie App und Stelle in „Wohin einfügen“. Genauso lässt sich hier eine Textdatei oder Text aus der Zwischenablage öffnen."
+  ],
+  [
+   "Rückgängig, Journal und Projekte",
+   "Rückgängig und Wiederholen nehmen Änderungen zurück; das Journal listet Aktionen. Export speichert Text und Einstellungen als Projekt, Import lädt es; nicht gespeicherte Arbeit, auch eine hochgeladene Schrift, lässt sich im Import-Fenster wiederherstellen."
+  ]
+ ]
+}
