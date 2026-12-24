@@ -11,6 +11,8 @@
   letter-spacing:var(--ff-ls,0);
   line-height:var(--ff-lh,1.2);
   white-space:pre-wrap;
+  /* a word wider than the preview (a large size in a narrow window) is hyphenated where the language allows */
+  hyphens:auto;
   overflow-wrap:anywhere;
   min-height:6rem;
 }
