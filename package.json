@@ -32,12 +32,18 @@
   },
   "keywords": [
     "openlibs",
-    "esm",
     "browser",
+    "esm",
+    "fonts",
+    "font-loader",
+    "google-fonts",
+    "web-fonts",
+    "system-fonts",
+    "typography",
+    "harfbuzz",
+    "canvas",
     "bootstrap",
-    "i18n",
-    "font",
-    "forge"
+    "i18n"
   ],
   "license": "MIT",
   "author": {

@@ -1,5 +1,7 @@
 # Font preview
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/font-forge?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/font-forge) [![CI](https://github.com/OpenLibsDev/font-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/font-forge/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/font-forge/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/lib/font-forge/)
+
 **Font families for web pages, canvas and other engines: Google Fonts, system fonts and your own files, with regular, bold and italic. Fonts are registered in the browser and handed to engines that need font bytes.**
 
 [Live app](https://openlibs.dev/en/app/font-forge/) · [Documentation](https://openlibs.dev/en/lib/font-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/font-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
@@ -10,6 +12,8 @@
 - **the app** — `import { init } from "@openlibsdev/font-forge/ui"`: the same app as on openlibs.dev, with its HTML template, styles, texts in 29 languages and a light and a dark theme, built on [App-Kit](https://github.com/OpenLibsDev/app-kit).
 
 It runs in the browser: files are processed on the device and are not uploaded anywhere. Free, no sign-up.
+
+**Documentation in 29 languages:** [العربية](https://openlibs.dev/ar/lib/font-forge/) · [བོད་ཡིག](https://openlibs.dev/bo/lib/font-forge/) · [Català](https://openlibs.dev/ca/lib/font-forge/) · [Čeština](https://openlibs.dev/cs/lib/font-forge/) · [Deutsch](https://openlibs.dev/de/lib/font-forge/) · [English](https://openlibs.dev/en/lib/font-forge/) · [Español](https://openlibs.dev/es/lib/font-forge/) · [Euskara](https://openlibs.dev/eu/lib/font-forge/) · [فارسی](https://openlibs.dev/fa/lib/font-forge/) · [Français](https://openlibs.dev/fr/lib/font-forge/) · [עברית](https://openlibs.dev/he/lib/font-forge/) · [हिन्दी](https://openlibs.dev/hi/lib/font-forge/) · [Hrvatski](https://openlibs.dev/hr/lib/font-forge/) · [Magyar](https://openlibs.dev/hu/lib/font-forge/) · [Bahasa Indonesia](https://openlibs.dev/id/lib/font-forge/) · [Íslenska](https://openlibs.dev/is/lib/font-forge/) · [Italiano](https://openlibs.dev/it/lib/font-forge/) · [日本語](https://openlibs.dev/ja/lib/font-forge/) · [한국어](https://openlibs.dev/ko/lib/font-forge/) · [Polski](https://openlibs.dev/pl/lib/font-forge/) · [Português](https://openlibs.dev/pt/lib/font-forge/) · [Português (Brasil)](https://openlibs.dev/pt-BR/lib/font-forge/) · [Română](https://openlibs.dev/ro/lib/font-forge/) · [Русский](https://openlibs.dev/ru/lib/font-forge/) · [Shqip](https://openlibs.dev/sq/lib/font-forge/) · [Türkçe](https://openlibs.dev/tr/lib/font-forge/) · [Українська](https://openlibs.dev/uk/lib/font-forge/) · [简体中文](https://openlibs.dev/zh-Hans/lib/font-forge/) · [繁體中文](https://openlibs.dev/zh-Hant/lib/font-forge/)
 
 ## Install
 
@@ -88,6 +92,16 @@ Some files are loaded only when they are needed (`dejavu-fonts/`, `google-fonts/
 - `FontForge.useFamily(family, opts)` — Loads a family style ({bold, italic}) and returns the font name to use.
 
 The full reference, in 29 languages: https://openlibs.dev/en/lib/font-forge/ · TypeScript types: `index.d.ts`.
+
+## React, Vue and Svelte
+
+Ready components, one file each: they draw when they mount, follow new props and clean up when they unmount.
+
+- React 18 and 19: [`examples/react/FontPreview.jsx`](https://github.com/OpenLibsDev/font-forge/blob/main/examples/react/FontPreview.jsx)
+- Vue 3 (`<script setup>`): [`examples/vue/FontPreview.vue`](https://github.com/OpenLibsDev/font-forge/blob/main/examples/vue/FontPreview.vue)
+- Svelte 5 (runes): [`examples/svelte/FontPreview.svelte`](https://github.com/OpenLibsDev/font-forge/blob/main/examples/svelte/FontPreview.svelte)
+
+Install the library with npm, and give the page the import map of the files it loads at run time (above). With server rendering (Next.js, Nuxt, SvelteKit), show the component only in the browser. On the [documentation page](https://openlibs.dev/en/lib/font-forge/#usage) each one opens as a ready Vite project on StackBlitz.
 
 ## The app
 
@@ -200,11 +214,15 @@ It loads the package's own files from `../src/` and the rest from jsDelivr.
 | [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
 
 Each is loaded from its own address (jsDelivr, esm.sh, unpkg or the import map you give); this package holds none of their files.
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/font-forge/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/font-forge/blob/main/SECURITY.md) says.
 
 ## License
 
