@@ -6,6 +6,13 @@
 
 [Live app](https://openlibs.dev/en/app/font-forge/) · [Documentation](https://openlibs.dev/en/lib/font-forge/) · [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/font-forge) · [All OpenLibs libraries](https://openlibs.dev/en/lib/)
 
+<a href="https://openlibs.dev/en/app/font-forge/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/font-forge/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/font-forge/main/.github/screenshots/light.png" alt="Font preview: the app" width="880">
+  </picture>
+</a>
+
 `@openlibsdev/font-forge` is the code of the free [Font preview](https://openlibs.dev/en/app/font-forge/) app on OpenLibs, in two parts:
 
 - **the library** — `import FontForge from "@openlibsdev/font-forge"`: an ES module with no interface and no texts, for your own UI;
